@@ -14,7 +14,7 @@ window.SALON = {
   reviews: 93,
   reviewsUrl: "https://www.google.com/maps/place/Nail+%26+Spa+Hao+Aura/@12.2169116,109.1818336,17z/data=!4m8!3m7!1s0x31705d002b5d7917:0xce6678dd2a0f61c8!8m2!3d12.2169116!4d109.1818336!9m1!1b1",
   /* Когда подключим таблицу, сюда впишем адрес веб-приложения. */
-  endpoint: ""
+  endpoint: "https://new.abitstore.vn/zalo/sendMessageZalo/2/VietcareCo/ddbGAixbGB31ypK"
 };
 
 /* n: название, d: описание [ru, vi, en, ko]; pos: какая часть фото видна в квадрате */
