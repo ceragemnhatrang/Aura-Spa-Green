@@ -39,6 +39,14 @@
     var d = new Date(Date.now() + 7 * 3600 * 1000);
     return { date: d.toISOString().slice(0, 10), minutes: d.getUTCHours() * 60 + d.getUTCMinutes() };
   }
+
+  function toVnPhone(raw) {
+  var d = String(raw).replace(/\D/g, "");
+  if (d.indexOf("84") === 0) return d;
+  if (d.charAt(0) === "0") return "84" + d.slice(1);
+  return d;
+}
+  
   function addDays(iso, n) {
     var d = new Date(iso + "T00:00:00Z");
     d.setUTCDate(d.getUTCDate() + n);
@@ -73,6 +81,7 @@
     d.dataset.slide = i;
     dots.appendChild(d);
   });
+  
   function showSlide(i) {
     slide = (i + SLIDES.length) % SLIDES.length;
     var s = SLIDES[slide];
@@ -339,9 +348,24 @@
     var text = message();
     $("#doneText").textContent = text;
     $("#doneStatus").textContent = "";
+    /* ---------- Hàm cũ ---------- 
     if (S.endpoint) {
       fetch(S.endpoint, { method: "POST", mode: "no-cors", body: JSON.stringify({ text: text }) });
     }
+    ---------- Hàm cũ ---------- */
+
+if (S.endpoint) {
+  fetch(S.endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      send_from_number: "84769992333",
+      send_to_number: toVnPhone(f.contact.value),
+      message: text
+    })
+  }).catch(function () { /* có thể bỏ qua: khách vẫn có nút sao chép/Zalo */ });
+}
+    
     closeBooking();
     $("#done").showModal();
   });
