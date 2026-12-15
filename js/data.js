@@ -1,8 +1,8 @@
 /* Данные салона и прайс. Цены — с прайс-листа салона, в донгах: [от, до]. */
 window.SALON = {
-  phone: "+84819007079",
-  phoneText: "+84 819 007 079",
-  zalo: "https://zalo.me/84819007079",
+  phone: "+84769992333",
+  phoneText: "+84769992333",
+  zalo: "https://zalo.me/+84769992333",
   instagram: "https://www.instagram.com/camhao_02/",
   threads: "https://www.threads.com/@camhao_02",
   facebook: "https://www.facebook.com/share/1C32NcV1jS/",
